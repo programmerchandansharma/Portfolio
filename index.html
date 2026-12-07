@@ -362,14 +362,29 @@
       box-shadow: 0 0 0 10px var(--chip), 0 30px 80px var(--glow1)
     }
 
-    .avatar img {
+    /* ---------- HERO PHOTO SLIDESHOW ---------- */
+    .avatar .slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--bg);
+      background: var(--card-solid)
+    }
+
+    .avatar .slides img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 50%;
-      background: var(--card-solid);
-      border: 4px solid var(--bg)
+      object-position: center 25%;
+      opacity: 0;
+      transition: opacity .7s ease
     }
+
+    .avatar .slides img.show { opacity: 1 }
 
     .float-badge {
       position: absolute;
@@ -681,6 +696,87 @@
     .highlights li { color: var(--muted); font-size: .9rem }
     .highlights li::before { content: "✓"; color: var(--primary); margin-right: .6rem; font-weight: 700 }
 
+    /* ---------- JOURNEY: EXPERIENCE & EDUCATION ---------- */
+    .journey-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start }
+
+    .col-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.4rem;
+      font: 700 1.35rem var(--font-display)
+    }
+
+    .col-head .gi {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--chip);
+      color: var(--primary);
+      font: 700 .8rem var(--font-mono)
+    }
+
+    .timeline { position: relative; padding-left: 30px }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(var(--primary), var(--blue), transparent)
+    }
+
+    .t-item { position: relative; padding: 1.3rem 1.4rem; margin-bottom: 16px }
+    .t-item:hover { transform: translateY(-3px); border-color: var(--chip-line) }
+
+    .t-item::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 1.55rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--primary);
+      box-shadow: 0 0 0 4px var(--chip)
+    }
+
+    .t-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font: 600 .7rem var(--font-mono);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--primary);
+      border: 1px solid var(--chip-line)
+    }
+
+    .t-item h3 { font-size: 1.05rem; margin: .75rem 0 .15rem }
+    .t-org { font-weight: 600; color: var(--soft); font-size: .9rem }
+    .t-meta { font: 500 .72rem var(--font-mono); color: var(--muted); margin-top: .15rem }
+    .t-item ul { margin: .7rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .86rem }
+    .t-item li { margin-bottom: .25rem }
+
+    .score { display: flex; gap: 6px; margin-top: .75rem; flex-wrap: wrap }
+
+    .score span {
+      font: 600 .7rem var(--font-mono);
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      color: var(--soft)
+    }
+
+    .score b { color: var(--primary) }
+
     /* ---------- CONTACT ---------- */
     .contact-card { display: grid; grid-template-columns: .95fr 1.05fr; overflow: hidden }
 
@@ -778,12 +874,14 @@
       .project-grid { grid-template-columns: repeat(2, 1fr) }
       .arsenal { grid-template-columns: repeat(2, 1fr) }
       .group.span3 { grid-column: span 2 }
+      nav.links a { padding: 7px 12px }
     }
 
     @media (max-width:900px) {
       .hero-grid { grid-template-columns: 1fr; gap: 30px }
       .hero-visual { max-width: 380px }
       .about-grid { grid-template-columns: 1fr; gap: 30px }
+      .journey-grid { grid-template-columns: 1fr }
       .contact-card { grid-template-columns: 1fr }
       .contact-left { border-right: 0; border-bottom: 1px solid var(--line) }
       .highlights { grid-template-columns: 1fr }
@@ -842,6 +940,9 @@
       .focus-grid { grid-template-columns: 1fr }
       .tiles { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)) }
       .hero h1 br { display: none }
+      .timeline { padding-left: 24px }
+      .t-item { padding: 1.1rem }
+      .t-item::before { left: -23px }
     }
 
     @media (prefers-reduced-motion:reduce) {
@@ -863,6 +964,7 @@
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
+        <a href="#journey">Experience</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
@@ -903,7 +1005,12 @@
       <div class="hero-visual">
         <canvas id="globe-canvas"></canvas>
         <div class="orbit"></div>
-        <div class="avatar"><img src="imgchandan.png" alt="Portrait of Chandan Sharma" /></div>
+        <div class="avatar">
+          <div class="slides">
+            <img src="imgchandan.png" alt="Portrait of Chandan Sharma" class="show" />
+            <img src="imgchandan2.jpg" alt="Chandan Sharma at the office" onerror="this.remove()" />
+          </div>
+        </div>
         <span class="float-badge fb1" style="--c:#f68f1e"><i></i>Asterisk PBX</span>
         <span class="float-badge fb2" style="--c:#ff2d20"><i></i>Laravel</span>
         <span class="float-badge fb3" style="--c:#60a5fa"><i></i>VoIP · CRM</span>
@@ -1069,6 +1176,88 @@
     </div>
   </section>
 
+  <!-- EXPERIENCE & EDUCATION -->
+  <section class="block" id="journey" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="pill-label">My journey</span>
+        <h2>Experience &amp; <span class="grad">Education</span></h2>
+        <p>My professional roles and academic background in computer science and software engineering.</p>
+      </div>
+
+      <div class="journey-grid">
+        <!-- EXPERIENCE -->
+        <div class="reveal">
+          <div class="col-head"><span class="gi">💼</span>Work Experience</div>
+          <div class="timeline">
+            <div class="card t-item">
+              <span class="t-date"><span class="ping"></span>Mar 2023 — Present</span>
+              <h3>Software Engineer</h3>
+              <div class="t-org">Winet Infratel Pvt. Ltd.</div>
+              <div class="t-meta">Logix Cyber Park, Sector 62, Noida (Industrial Area), UP</div>
+              <div class="t-meta">CIN: U72200DL2015PTC279141</div>
+              <ul>
+                <li>Building telephony CRMs, VoIP billing and Asterisk dialplan solutions</li>
+                <li>Developed 500+ custom call routing APIs to client specifications</li>
+                <li>Leading development: guiding the team, code reviews and on-time delivery</li>
+              </ul>
+            </div>
+
+            <div class="card t-item">
+              <span class="t-date">Jun 2022 — Mar 2023</span>
+              <h3>PHP Intern</h3>
+              <div class="t-org">Digicoder Pvt. Ltd.</div>
+              <div class="t-meta">Lucknow, Uttar Pradesh</div>
+              <ul>
+                <li>Learned multiple technologies across the PHP web stack</li>
+                <li>Built several projects from scratch during the internship</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="reveal">
+          <div class="col-head"><span class="gi">🎓</span>Education</div>
+          <div class="timeline">
+            <div class="card t-item">
+              <span class="t-date">2023 — 2026</span>
+              <h3>B.Tech in Computer Science</h3>
+              <div class="t-org">Adhunik Institute of Technology</div>
+              <div class="t-meta">Duhai, Ghaziabad, Uttar Pradesh</div>
+              <div class="t-meta">Dr. A.P.J. Abdul Kalam Technical University (AKTU)</div>
+              <div class="score"><span>Score: <b>60%</b></span></div>
+            </div>
+
+            <div class="card t-item">
+              <span class="t-date">2019 — 2022</span>
+              <h3>Diploma in Computer Science &amp; Engineering</h3>
+              <div class="t-org">Government Polytechnic, Changipur</div>
+              <div class="t-meta">Bijnor, Uttar Pradesh · BTEUP Board</div>
+              <div class="score"><span>Score: <b>62.2%</b></span></div>
+            </div>
+
+            <div class="card t-item">
+              <span class="t-date">2019</span>
+              <h3>Intermediate (12th)</h3>
+              <div class="t-org">S.M.S.M. Inter College, B. Chanduaka</div>
+              <div class="t-meta">Ambedkar Nagar, Uttar Pradesh · UP Board</div>
+              <div class="score"><span>PCM</span><span>First Division</span><span>Score: <b>67%</b></span></div>
+            </div>
+
+            <div class="card t-item">
+              <span class="t-date">2017</span>
+              <h3>High School (10th)</h3>
+              <div class="t-org">R.N. Inter College, S. Pur Maniyari Patti</div>
+              <div class="t-meta">Ambedkar Nagar, Uttar Pradesh · UP Board</div>
+              <div class="score"><span>First Division</span><span>Score: <b>76.5%</b></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="block" id="contact" style="padding-top:20px">
     <div class="wrap">
@@ -1080,7 +1269,7 @@
 
           <div class="info-row"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg></span>
             <div><small>Email me</small><a href="mailto:sharmachandan7706@gmail.com">sharmachandan7706@gmail.com</a></div></div>
-          <div class="info-row"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg></span>
+          <div class="info-row"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.700.7a2 2 0 0 1 1.7 2z" /></svg></span>
             <div><small>Call me</small><a href="tel:+917706912044">+91 7706912044</a></div></div>
           <div class="info-row"><span class="ii">in</span>
             <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/chandan-sharma-337968253" target="_blank" rel="noopener">linkedin.com/in/chandan-sharma</a></div></div>
@@ -1108,7 +1297,7 @@
     <div class="wrap footer-inner">
       <span>© 2026 Chandan Sharma. All rights reserved.</span>
       <nav>
-        <a href="#home">Home</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Experience</a><a href="#contact">Contact</a>
       </nav>
     </div>
   </footer>
@@ -1208,7 +1397,7 @@
             });
           });
         }, { rootMargin: '-45% 0px -50% 0px' });
-        ['home', 'about', 'skills', 'projects', 'contact'].forEach(function (id) {
+        ['home', 'about', 'skills', 'projects', 'journey', 'contact'].forEach(function (id) {
           var el = document.getElementById(id);
           if (el) navIO.observe(el);
         });
@@ -1239,6 +1428,16 @@
           encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         document.getElementById('formNote').textContent = 'Opening your email app… If nothing happens, email me directly at sharmachandan7706@gmail.com';
       });
+
+      /* ================= HERO PHOTO SLIDESHOW ================= */
+      var current = 0;
+      setInterval(function () {
+        var slides = document.querySelectorAll('.avatar .slides img');
+        if (slides.length < 2) return;
+        slides[current % slides.length].classList.remove('show');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('show');
+      }, 2000); // switch every 2 seconds (use 1500 for 1.5 s)
 
       /* ================= 3D CALL-NETWORK GLOBE ================= */
       var globe = null;
